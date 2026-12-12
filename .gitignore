@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+# ISLP is copyrighted (Springer, 2023). Keep the PDF, chunks, and quoted
+# chapter notes on this machine. Rebuild with: python -m learn rag build islp
+vault/sources/islp/
+vault/rag/islp/
+vault/concepts/**/islp-ch*.md
+
+.DS_Store
+*.swp
+
+# Generated exports (keep samples committed separately)
+vault/exports/*.md
+!vault/exports/.gitkeep

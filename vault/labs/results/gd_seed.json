@@ -1,0 +1,21 @@
+{
+  "lab_id": "gradient-descent",
+  "concept_id": "gradient-descent",
+  "device": "mps",
+  "ram_gb": 128.0,
+  "memory_budget_gb": 64.0,
+  "memory_budget_fraction": 0.5,
+  "batch_size": 1,
+  "fallback_to_cpu": false,
+  "metrics": {
+    "learning_rate": 0.1,
+    "steps": 50,
+    "initial_loss": 25.0,
+    "final_loss": 1.8333324858232913e-09,
+    "final_params": [
+      4.2817431676667184e-05,
+      2.2517925904695208e-35
+    ]
+  },
+  "timestamp": "2026-09-18T21:51:40.189587+00:00"
+}

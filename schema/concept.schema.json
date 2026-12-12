@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-ds-learning.local/schema/concept.schema.json",
+  "title": "Concept",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "slug",
+    "domain",
+    "status",
+    "prerequisites",
+    "see_also",
+    "source_ids",
+    "claim_tags",
+    "confidence",
+    "recall"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["stats", "ml", "dl", "nlp", "eval", "optimisation", "data"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["stub", "gleaned", "understood", "distilled", "reviewing"]
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "see_also": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "source_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "claim_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["DEFINITION", "RESULT", "HEURISTIC", "ASSUMED", "DISPUTED"]
+      },
+      "minItems": 0
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "recall": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "prompt", "answer", "kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "prompt": { "type": "string" },
+          "answer": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["check", "feynman", "trap"]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "lab_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "fhir_resources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "governance_notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

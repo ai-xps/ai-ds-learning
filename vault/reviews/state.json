@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "cards": {
+    "train-val-test::tvt-roles": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    },
+    "train-val-test::tvt-leak": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    },
+    "train-val-test::tvt-feynman": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    },
+    "bias-variance::bv-decompose": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    },
+    "bias-variance::bv-complexity": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    },
+    "bias-variance::bv-feynman": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    },
+    "bias-variance::bv-trap": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    },
+    "gradient-descent::gd-update": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    },
+    "gradient-descent::gd-direction": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    },
+    "gradient-descent::gd-feynman": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    },
+    "gradient-descent::gd-trap": {
+      "interval": 1,
+      "repetitions": 1,
+      "ease_factor": 2.5,
+      "due": "2026-09-08"
+    }
+  },
+  "mistakes": []
+}

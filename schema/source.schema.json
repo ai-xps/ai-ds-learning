@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-ds-learning.local/schema/source.schema.json",
+  "title": "Source",
+  "type": "object",
+  "required": ["id", "title", "kind", "uri", "accessed"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^src-[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["book", "paper", "course", "blog", "video", "repo", "other"]
+    },
+    "uri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accessed": {
+      "type": "string",
+      "format": "date"
+    },
+    "authors": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
