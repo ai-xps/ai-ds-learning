@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 from learn.paths import CONCEPTS, ROOT, SOURCES
-from learn.vault import save_concept, save_source, slugify
+from learn.vault import load_concept, parse_sections, save_concept, save_source, section_nonempty, slugify
 
 PDF_PATH = SOURCES / "islp" / "ISLP_website.pdf"
 RAG_DIR = ROOT / "vault" / "rag" / "islp"
@@ -311,6 +311,11 @@ def build_corpus(pdf_path: Path | None = None, write_concepts: bool = True) -> d
 
 
 def _write_book_source() -> None:
+    # Keep an existing citation card. A rebuild must not replace it with a
+    # claim that the book text is part of the published repository.
+    path = SOURCES / f"{SOURCE_ID}.md"
+    if path.exists():
+        return
     body = """# ISLP (Python edition)
 
 ## Summary
@@ -396,6 +401,24 @@ def _write_chapter_concepts(chapter_texts: dict[int, str], manifest: dict) -> No
             "lab_ids": [],
         }
         out = CONCEPTS / cfg["domain"] / f"{slug}.md"
+        # L0 is a local book extract. A later rebuild may refresh that extract.
+        # Layers the reader has already written stay, including status and recall.
+        if out.exists():
+            old_meta, old_body = load_concept(out)
+            old_sections = parse_sections(old_body)
+            for key, value in old_sections.items():
+                if key == "L0 Glean":
+                    continue
+                if section_nonempty(value):
+                    sections[key] = value
+            if old_meta.get("status") in {"understood", "distilled", "reviewing"}:
+                c_meta["status"] = old_meta["status"]
+            if old_meta.get("recall"):
+                c_meta["recall"] = old_meta["recall"]
+            if old_meta.get("claim_tags"):
+                c_meta["claim_tags"] = old_meta["claim_tags"]
+            if old_meta.get("confidence"):
+                c_meta["confidence"] = old_meta["confidence"]
         save_concept(out, c_meta, sections)
 
 

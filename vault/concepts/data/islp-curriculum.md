@@ -3,7 +3,7 @@ id: islp-curriculum
 title: ISLP curriculum hub
 slug: islp-curriculum
 domain: data
-status: gleaned
+status: distilled
 prerequisites: []
 see_also:
   - islp-ch01-introduction
@@ -65,7 +65,7 @@ Corpus manifest: `vault/rag/islp/manifest.json` lists PDF page ranges per chapte
 
 ## L3 Essence
 
-- **One sentence:** ISLP is the end-to-end applied ML textbook; this repo stores it as searchable RAG plus chapter concepts you distill into essence cards.
+- **One sentence:** ISLP is the reading spine. This repository stores original concept cards. The book PDF and the chapter extracts stay on your machine.
 - **Formula cue:** Search `learn rag search "<topic>"`; distill with `learn export essence`.
 - **Trap:** Treating L0 PDF extract as already learned — you still owe L1–L3 and recall.
 - **Explain to a friend:** The book lives in chunks you can search; your job is to compress each chapter into cards you can review.

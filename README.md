@@ -129,6 +129,8 @@ These stay separate. This vault does not import them.
 python -m learn rag build islp
 ```
 
+A rebuild refreshes the local chapter extract. Distillations already written in L1–L3 are kept.
+
 ## Explainer Q&A
 
 Fifty progressive questions for walkthroughs and interviews: [docs/EXPLAINER_QA.md](docs/EXPLAINER_QA.md).
